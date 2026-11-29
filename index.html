@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <title>Countdown THPT Quốc Gia 2027</title>
+
+  <!-- iPhone Web App -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="THPT 2027">
+  <meta name="theme-color" content="#090506">
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 22px;
+      color: #fff;
+      text-align: center;
+      overflow-x: hidden;
+
+      /* Background ảnh anime */
+      background-image:
+        linear-gradient(
+          180deg,
+          rgba(5, 3, 8, 0.58),
+          rgba(12, 3, 7, 0.65) 45%,
+          rgba(5, 2, 4, 0.88)
+        ),
+        url("bg.jpg");
+
+      background-size: cover;
+      background-position: center center;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-color: #090506;
+    }
+
+    /* Lớp phủ ánh đỏ */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse at 50% 45%,
+          rgba(170, 15, 35, 0.12),
+          transparent 65%
+        ),
+        linear-gradient(
+          90deg,
+          rgba(0, 0, 0, 0.15),
+          transparent,
+          rgba(0, 0, 0, 0.15)
+        );
+      z-index: 0;
+    }
+
+    /* Hiệu ứng hạt sáng */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+
+      background-image:
+        radial-gradient(1.5px 1.5px at 20px 30px, #ff7777, transparent),
+        radial-gradient(2px 2px at 80px 120px, #fff, transparent),
+        radial-gradient(1px 1px at 150px 60px, #ff3333, transparent),
+        radial-gradient(1.5px 1.5px at 220px 180px, #ff9999, transparent);
+
+      background-size: 250px 250px;
+      animation: twinkle 4s infinite alternate;
+    }
+
+    @keyframes twinkle {
+      from { opacity: 0.2; }
+      to { opacity: 0.75; }
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 460px;
+      padding: 15px 0;
+    }
+
+    /* Badge */
+    .badge {
+      display: inline-block;
+      padding: 8px 17px;
+      margin-bottom: 18px;
+
+      color: #ff5555;
+      background: rgba(120, 0, 15, 0.35);
+      border: 1px solid rgba(255, 65, 65, 0.4);
+      border-radius: 30px;
+
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+
+      box-shadow: 0 0 20px rgba(255, 0, 0, 0.12);
+    }
+
+    h1 {
+      font-size: clamp(1.2rem, 5vw, 1.65rem);
+      font-weight: 850;
+      letter-spacing: 0.7px;
+      color: #fff;
+      text-shadow: 0 2px 12px #000;
+      margin-bottom: 12px;
+    }
+
+    /* Ghi chú ngày thi */
+    .exam-note {
+      display: inline-block;
+      margin-bottom: 27px;
+      padding: 9px 13px;
+
+      color: #fff;
+      background: rgba(120, 0, 15, 0.4);
+      border: 1px solid rgba(255, 65, 65, 0.38);
+      border-radius: 9px;
+
+      font-size: 0.84rem;
+      line-height: 1.6;
+      text-shadow: 0 2px 5px #000;
+    }
+
+    .exam-note strong {
+      color: #ff6565;
+      font-weight: 900;
+      text-decoration: underline;
+      text-decoration-thickness: 2px;
+      text-underline-offset: 4px;
+    }
+
+    /* Countdown card */
+    .days-box {
+      padding: 30px 18px 25px;
+
+      background: rgba(8, 5, 8, 0.72);
+      border: 1px solid rgba(255, 65, 65, 0.35);
+      border-radius: 25px;
+
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+
+      box-shadow:
+        0 15px 45px rgba(0, 0, 0, 0.45),
+        0 0 25px rgba(180, 0, 20, 0.15);
+    }
+
+    .countdown-heading {
+      color: #e5e5e5;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      margin-bottom: 15px;
+    }
+
+    #days {
+      font-size: clamp(5rem, 22vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1;
+
+      color: #ff3535;
+      font-variant-numeric: tabular-nums;
+
+      text-shadow:
+        0 0 12px rgba(255, 30, 30, 0.55),
+        0 0 35px rgba(255, 0, 0, 0.3);
+    }
+
+    .unit {
+      margin-top: 12px;
+      color: #f1f1f1;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 4px;
+    }
+
+    /* Giờ phút giây */
+    .sub-time {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+
+      margin-top: 27px;
+      padding-top: 22px;
+
+      border-top: 1px solid rgba(255, 255, 255, 0.15);
+    }
+
+    .time-item span {
+      display: block;
+
+      color: #ff5555;
+      font-size: clamp(1.8rem, 8vw, 2.3rem);
+      font-weight: 850;
+      font-variant-numeric: tabular-nums;
+
+      text-shadow: 0 0 15px rgba(255, 30, 30, 0.3);
+    }
+
+    .time-item small {
+      display: block;
+      margin-top: 5px;
+
+      color: #bdbdc4;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+    }
+
+    /* Đồng hồ hiện tại */
+    .current-clock {
+      margin-top: 24px;
+      padding: 12px;
+
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+
+      color: #d4d4d8;
+      font-size: 0.82rem;
+      line-height: 1.6;
+    }
+
+    .current-clock strong {
+      color: #ff6868;
+    }
+
+    .quote {
+      margin-top: 21px;
+
+      color: #f1dede;
+      font-size: 0.95rem;
+      font-style: italic;
+      line-height: 1.6;
+
+      text-shadow: 0 2px 8px #000;
+    }
+
+    .footer {
+      margin-top: 30px;
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.7rem;
+      letter-spacing: 2px;
+    }
+
+    /* Khi kỳ thi bắt đầu */
+    .finished {
+      color: #ff7777 !important;
+      font-size: 1.2rem !important;
+      line-height: 1.5 !important;
+      letter-spacing: 1px;
+    }
+
+    @media (max-width: 380px) {
+      body {
+        padding: 15px;
+      }
+
+      .days-box {
+        padding: 25px 12px;
+      }
+
+      .exam-note {
+        font-size: 0.78rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .stars {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="stars"></div>
+
+  <main class="container">
+
+    <div class="badge">
+      ✦ MỤC TIÊU VƯỢT VŨ MÔN ✦
+    </div>
+
+    <h1>KỲ THI THPT QUỐC GIA 2027</h1>
+
+    <!-- Ghi chú ngày thi -->
+    <div class="exam-note">
+      ⚠️ <strong>NGÀY THI DỰ KIẾN: 11/06/2027 VÀ 12/06/2027</strong>
+      <br>
+      Hãy kiểm tra lịch chính thức khi được công bố.
+    </div>
+
+    <!-- Countdown -->
+    <section class="days-box">
+
+      <div class="countdown-heading">
+        ⏳ THỜI GIAN CÒN LẠI
+      </div>
+
+      <div id="days">000</div>
+
+      <div class="unit" id="unit">
+        NGÀY
+      </div>
+
+      <div class="sub-time">
+
+        <div class="time-item">
+          <span id="hours">00</span>
+          <small>GIỜ</small>
+        </div>
+
+        <div class="time-item">
+          <span id="minutes">00</span>
+          <small>PHÚT</small>
+        </div>
+
+        <div class="time-item">
+          <span id="seconds">00</span>
+          <small>GIÂY</small>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- Thời gian hiện tại tại Việt Nam -->
+    <div class="current-clock" id="now-time">
+      Đang cập nhật thời gian...
+    </div>
+
+<p class="quote">
+  <strong>Không có áp lực, không có kim cương</strong>
+  <br>
+  <span>Đừng để những gì bạn không làm được ngăn cản những gì bạn có thể làm</span>
+</p>
+
+    <div class="footer">
+      THPT 2027 • YOUR FUTURE STARTS NOW
+    </div>
+
+  </main>
+
+  <script>
+
+    // =====================================
+    // THIẾT LẬP MỐC THỜI GIAN
+    // =====================================
+
+    // Việt Nam sử dụng UTC+7.
+    // 00:00 ngày 11/06/2027 tại Việt Nam
+    // tương đương 17:00 ngày 10/06/2027 UTC.
+
+    const examStart = Date.UTC(
+      2027, 5, 10, 17, 0, 0
+    );
+
+    const vietnamTimezone = "Asia/Ho_Chi_Minh";
+
+    // =====================================
+    // ĐỊNH DẠNG THỜI GIAN VIỆT NAM
+    // =====================================
+
+    function getVietnamTime() {
+
+      const now = new Date();
+
+      return new Intl.DateTimeFormat("vi-VN", {
+        timeZone: vietnamTimezone,
+        day: "2-digit",
+        month: "2-digit",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: false
+      }).format(now);
+    }
+
+    // =====================================
+    // CẬP NHẬT ĐẾM NGƯỢC
+    // =====================================
+
+    function updateCountdown() {
+
+      const now = Date.now();
+
+      // Hiển thị đồng hồ Việt Nam
+      document.getElementById("now-time").innerHTML =
+        "Hôm nay: <strong>" +
+        getVietnamTime() +
+        "</strong> (Giờ Việt Nam)";
+
+      // Thời gian còn lại tính bằng mili giây
+      const diff = examStart - now;
+
+      // =================================
+      // KHI ĐẾN 00:00 NGÀY 11/06/2027
+      // =================================
+
+      if (diff <= 0) {
+
+        document.getElementById("days").innerText = "0";
+
+        document.getElementById("hours").innerText = "00";
+        document.getElementById("minutes").innerText = "00";
+        document.getElementById("seconds").innerText = "00";
+
+        document.getElementById("unit").innerText =
+          "ĐÃ ĐẾN NGÀY THI";
+
+        document.getElementById("unit").classList.add("finished");
+
+        document.getElementById("now-time").innerHTML =
+          "<strong>ĐÃ CHẠM MỐC 00:00 NGÀY 11/06/2027</strong>";
+
+        clearInterval(countdownInterval);
+
+        return;
+      }
+
+      // =================================
+      // TÍNH NGÀY GIỜ PHÚT GIÂY
+      // =================================
+
+      const totalSeconds = Math.floor(diff / 1000);
+
+      const days = Math.floor(totalSeconds / 86400);
+
+      const hours = Math.floor(
+        (totalSeconds % 86400) / 3600
+      );
+
+      const minutes = Math.floor(
+        (totalSeconds % 3600) / 60
+      );
+
+      const seconds = totalSeconds % 60;
+
+      // =================================
+      // HIỂN THỊ
+      // =================================
+
+      document.getElementById("days").innerText = days;
+
+      document.getElementById("hours").innerText =
+        String(hours).padStart(2, "0");
+
+      document.getElementById("minutes").innerText =
+        String(minutes).padStart(2, "0");
+
+      document.getElementById("seconds").innerText =
+        String(seconds).padStart(2, "0");
+
+    }
+
+    // Chạy ngay khi mở website
+    updateCountdown();
+
+    // Cập nhật mỗi giây
+    const countdownInterval = setInterval(
+      updateCountdown,
+      1000
+    );
+
+  </script>
+
+</body>
+</html>
