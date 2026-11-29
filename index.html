@@ -1,494 +1,835 @@
-
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090506">
+<title>Countdown THPT 2027</title>
 
-  <title>Countdown THPT Quốc Gia 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Great+Vibes&display=swap" rel="stylesheet">
 
-  <!-- iPhone Web App -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="THPT 2027">
-  <meta name="theme-color" content="#090506">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
 
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont,
-        "Segoe UI", Roboto, sans-serif;
-    }
+body{
+  min-height:100vh;
+  min-height:100dvh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:22px;
+  color:#fff;
+  text-align:center;
+  overflow-x:hidden;
+  background-color:#090506;
+  background-image:linear-gradient(180deg,rgba(5,3,8,.58),rgba(12,3,7,.65) 45%,rgba(5,2,4,.88)),url("bg.jpg");
+  background-size:cover;
+  background-position:center;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
 
-    body {
-      min-height: 100vh;
-      min-height: 100dvh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 22px;
-      color: #fff;
-      text-align: center;
-      overflow-x: hidden;
+body:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse at 50% 45%,rgba(170,15,35,.12),transparent 65%);
+  z-index:0;
+}
 
-      /* Background ảnh anime */
-      background-image:
-        linear-gradient(
-          180deg,
-          rgba(5, 3, 8, 0.58),
-          rgba(12, 3, 7, 0.65) 45%,
-          rgba(5, 2, 4, 0.88)
-        ),
-        url("bg.jpg");
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  z-index:0;
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 30px,#ff7777,transparent),
+    radial-gradient(2px 2px at 80px 120px,#fff,transparent),
+    radial-gradient(1px 1px at 150px 60px,#ff3333,transparent),
+    radial-gradient(1.5px 1.5px at 220px 180px,#ff9999,transparent);
+  background-size:250px 250px;
+  animation:twinkle 4s infinite alternate;
+}
 
-      background-size: cover;
-      background-position: center center;
-      background-repeat: no-repeat;
-      background-attachment: fixed;
-      background-color: #090506;
-    }
+@keyframes twinkle{
+  from{opacity:.2}
+  to{opacity:.75}
+}
 
-    /* Lớp phủ ánh đỏ */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      background:
-        radial-gradient(
-          ellipse at 50% 45%,
-          rgba(170, 15, 35, 0.12),
-          transparent 65%
-        ),
-        linear-gradient(
-          90deg,
-          rgba(0, 0, 0, 0.15),
-          transparent,
-          rgba(0, 0, 0, 0.15)
-        );
-      z-index: 0;
-    }
+.container{
+  position:relative;
+  z-index:1;
+  width:100%;
+  max-width:460px;
+  padding:15px 0;
+}
 
-    /* Hiệu ứng hạt sáng */
-    .stars {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
+.badge{
+  display:inline-block;
+  padding:8px 17px;
+  margin-bottom:18px;
+  color:#ff5555;
+  background:rgba(120,0,15,.35);
+  border:1px solid rgba(255,65,65,.4);
+  border-radius:30px;
+  font-size:.8rem;
+  font-weight:800;
+  letter-spacing:1.2px;
+}
 
-      background-image:
-        radial-gradient(1.5px 1.5px at 20px 30px, #ff7777, transparent),
-        radial-gradient(2px 2px at 80px 120px, #fff, transparent),
-        radial-gradient(1px 1px at 150px 60px, #ff3333, transparent),
-        radial-gradient(1.5px 1.5px at 220px 180px, #ff9999, transparent);
+h1{
+  font-size:clamp(1.2rem,5vw,1.65rem);
+  font-weight:850;
+  letter-spacing:.7px;
+  color:#fff;
+  text-shadow:0 2px 12px #000;
+  margin-bottom:12px;
+}
 
-      background-size: 250px 250px;
-      animation: twinkle 4s infinite alternate;
-    }
+.exam-note{
+  display:inline-block;
+  margin-bottom:27px;
+  padding:9px 13px;
+  color:#fff;
+  background:rgba(120,0,15,.4);
+  border:1px solid rgba(255,65,65,.38);
+  border-radius:9px;
+  font-size:.84rem;
+  line-height:1.6;
+  text-shadow:0 2px 5px #000;
+}
 
-    @keyframes twinkle {
-      from { opacity: 0.2; }
-      to { opacity: 0.75; }
-    }
+.exam-note strong{
+  color:#ff6565;
+  font-weight:900;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
 
-    .container {
-      position: relative;
-      z-index: 1;
-      width: 100%;
-      max-width: 460px;
-      padding: 15px 0;
-    }
+.days-box{
+  padding:30px 18px 25px;
+  background:rgba(8,5,8,.72);
+  border:1px solid rgba(255,65,65,.35);
+  border-radius:25px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 15px 45px rgba(0,0,0,.45),0 0 25px rgba(180,0,20,.15);
+}
 
-    /* Badge */
-    .badge {
-      display: inline-block;
-      padding: 8px 17px;
-      margin-bottom: 18px;
+.countdown-heading{
+  color:#e5e5e5;
+  font-size:.85rem;
+  font-weight:700;
+  letter-spacing:2px;
+  margin-bottom:15px;
+}
 
-      color: #ff5555;
-      background: rgba(120, 0, 15, 0.35);
-      border: 1px solid rgba(255, 65, 65, 0.4);
-      border-radius: 30px;
+#days{
+  font-size:clamp(5rem,22vw,6.5rem);
+  font-weight:900;
+  line-height:1;
+  color:#ff3535;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 0 12px rgba(255,30,30,.55),0 0 35px rgba(255,0,0,.3);
+}
 
-      font-size: 0.8rem;
-      font-weight: 800;
-      letter-spacing: 1.2px;
+.unit{
+  margin-top:12px;
+  color:#f1f1f1;
+  font-size:.9rem;
+  font-weight:800;
+  letter-spacing:4px;
+}
 
-      box-shadow: 0 0 20px rgba(255, 0, 0, 0.12);
-    }
+.sub-time{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:8px;
+  margin-top:27px;
+  padding-top:22px;
+  border-top:1px solid rgba(255,255,255,.15);
+}
 
-    h1 {
-      font-size: clamp(1.2rem, 5vw, 1.65rem);
-      font-weight: 850;
-      letter-spacing: 0.7px;
-      color: #fff;
-      text-shadow: 0 2px 12px #000;
-      margin-bottom: 12px;
-    }
+.time-item span{
+  display:block;
+  color:#ff5555;
+  font-size:clamp(1.8rem,8vw,2.3rem);
+  font-weight:850;
+  font-variant-numeric:tabular-nums;
+}
 
-    /* Ghi chú ngày thi */
-    .exam-note {
-      display: inline-block;
-      margin-bottom: 27px;
-      padding: 9px 13px;
+.time-item small{
+  display:block;
+  margin-top:5px;
+  color:#bdbdc4;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:1.5px;
+}
 
-      color: #fff;
-      background: rgba(120, 0, 15, 0.4);
-      border: 1px solid rgba(255, 65, 65, 0.38);
-      border-radius: 9px;
+.current-clock{
+  margin-top:24px;
+  padding:12px;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;
+  color:#d4d4d8;
+  font-size:.82rem;
+  line-height:1.6;
+}
 
-      font-size: 0.84rem;
-      line-height: 1.6;
-      text-shadow: 0 2px 5px #000;
-    }
+.current-clock strong{color:#ff6868}
 
-    .exam-note strong {
-      color: #ff6565;
-      font-weight: 900;
-      text-decoration: underline;
-      text-decoration-thickness: 2px;
-      text-underline-offset: 4px;
-    }
+.quote{
+  margin-top:21px;
+  color:#f1dede;
+  font-size:.95rem;
+  font-style:italic;
+  line-height:1.6;
+  text-shadow:0 2px 8px #000;
+}
 
-    /* Countdown card */
-    .days-box {
-      padding: 30px 18px 25px;
+.footer{
+  margin-top:30px;
+  color:rgba(255,255,255,.5);
+  font-size:.7rem;
+  letter-spacing:2px;
+}
 
-      background: rgba(8, 5, 8, 0.72);
-      border: 1px solid rgba(255, 65, 65, 0.35);
-      border-radius: 25px;
+.finished{
+  color:#ff7777!important;
+  font-size:1.2rem!important;
+  line-height:1.5!important;
+  letter-spacing:1px;
+}
 
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+/* Nút chuyển giao diện */
+.mode-switch{
+  position:fixed;
+  z-index:20;
+  top:12px;
+  right:12px;
+  display:flex;
+  gap:6px;
+  padding:5px;
+  border-radius:30px;
+  background:rgba(0,0,0,.42);
+  backdrop-filter:blur(8px);
+}
 
-      box-shadow:
-        0 15px 45px rgba(0, 0, 0, 0.45),
-        0 0 25px rgba(180, 0, 20, 0.15);
-    }
+.mode-switch button{
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:24px;
+  padding:7px 12px;
+  color:#fff;
+  background:transparent;
+  font:700 11px "Be Vietnam Pro",sans-serif;
+  cursor:pointer;
+}
 
-    .countdown-heading {
-      color: #e5e5e5;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 2px;
-      margin-bottom: 15px;
-    }
+.mode-switch button.active{
+  color:#8f0010;
+  background:#fff0cf;
+  border-color:#f4c943;
+}
 
-    #days {
-      font-size: clamp(5rem, 22vw, 6.5rem);
-      font-weight: 900;
-      line-height: 1;
+/* Giao diện Tết */
+.tet-container{
+  display:none;
+  position:relative;
+  z-index:2;
+  width:min(100%,720px);
+  min-height:calc(100dvh - 44px);
+  margin:0 auto;
+  padding:8px 0 12px;
+  text-align:center;
+  font-family:"Be Vietnam Pro",sans-serif;
+  flex-direction:column;
+  justify-content:space-between;
+}
 
-      color: #ff3535;
-      font-variant-numeric: tabular-nums;
+body.tet-active{
+  display:block;
+  min-height:100vh;
+  min-height:100dvh;
+  padding:24px 16px 20px;
+  color:#4c2020;
+  background-color:#fff4df;
+  background-image:
+    linear-gradient(rgba(255,247,229,.18),rgba(255,244,222,.28)),
+    url("tet.jpg");
+  background-position:center;
+  background-size:cover;
+  background-repeat:no-repeat;
+  background-attachment:fixed;
+}
 
-      text-shadow:
-        0 0 12px rgba(255, 30, 30, 0.55),
-        0 0 35px rgba(255, 0, 0, 0.3);
-    }
+body.tet-active:before,
+body.tet-active .stars,
+body.tet-active>.container{
+  display:none;
+}
 
-    .unit {
-      margin-top: 12px;
-      color: #f1f1f1;
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: 4px;
-    }
+body.tet-active .tet-container{
+  display:flex;
+}
 
-    /* Giờ phút giây */
-    .sub-time {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+.tet-info{
+  margin:0 auto 18px;
+  padding:13px 20px 17px;
+  border:2px solid #f5c943;
+  border-radius:25px;
+  background:rgba(255,250,240,.91);
+  box-shadow:0 5px 15px rgba(120,55,0,.12);
+  color:#4a3030;
+}
 
-      margin-top: 27px;
-      padding-top: 22px;
+.tet-info-heading{
+  margin-bottom:5px;
+  color:#d50919;
+  font-family:"Great Vibes",cursive;
+  font-size:clamp(1.55rem,4.5vw,2rem);
+  line-height:1.3;
+}
 
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-    }
+.tet-date{
+  font-size:.9rem;
+  font-weight:500;
+}
 
-    .time-item span {
-      display: block;
+.tet-date strong{font-weight:700}
 
-      color: #ff5555;
-      font-size: clamp(1.8rem, 8vw, 2.3rem);
-      font-weight: 850;
-      font-variant-numeric: tabular-nums;
+.tet-divider{
+  height:1px;
+  margin:9px 0;
+  background:#e9cdb0;
+}
 
-      text-shadow: 0 0 15px rgba(255, 30, 30, 0.3);
-    }
+.tet-today{
+  font-size:.85rem;
+  line-height:1.7;
+}
 
-    .time-item small {
-      display: block;
-      margin-top: 5px;
+.tet-today strong{color:#c90016}
 
-      color: #bdbdc4;
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 1.5px;
-    }
+.tet-countdown{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px;
+  width:100%;
+  margin:auto 0;
+  padding:25px 0;
+}
 
-    /* Đồng hồ hiện tại */
-    .current-clock {
-      margin-top: 24px;
-      padding: 12px;
+.tet-unit{
+  min-height:190px;
+  padding:12px 5px 10px;
+  overflow:hidden;
+  border:2px solid #f4c943;
+  border-radius:22px;
+  background:
+    radial-gradient(ellipse at 50% 100%,rgba(255,155,55,.45),transparent 55%),
+    linear-gradient(145deg,#ed0018 0%,#c90013 68%,#f12721 100%);
+  box-shadow:0 4px 8px rgba(100,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25);
+  color:white;
+  position:relative;
+}
 
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-radius: 12px;
+.tet-unit:after{
+  content:"✦  ✧  ✦";
+  position:absolute;
+  bottom:7px;
+  left:0;
+  right:0;
+  color:rgba(255,213,107,.75);
+  font-size:13px;
+  letter-spacing:8px;
+}
 
-      color: #d4d4d8;
-      font-size: 0.82rem;
-      line-height: 1.6;
-    }
+.tet-unit-label{
+  display:block;
+  color:#fff9e9;
+  font-family:"Great Vibes",cursive;
+  font-size:clamp(1.4rem,3.8vw,1.9rem);
+  line-height:1.25;
+}
 
-    .current-clock strong {
-      color: #ff6868;
-    }
+.tet-unit-number{
+  display:block;
+  margin-top:2px;
+  color:#fff;
+  font-family:"Be Vietnam Pro",sans-serif;
+  font-size:clamp(2.2rem,7vw,3.25rem);
+  font-weight:800;
+  line-height:1.15;
+  font-variant-numeric:tabular-nums;
+  text-shadow:0 3px 3px rgba(80,0,0,.35);
+}
 
-    .quote {
-      margin-top: 21px;
+.tet-unit-icon{
+  display:block;
+  margin-top:12px;
+  font-size:2rem;
+  filter:drop-shadow(0 2px 2px rgba(70,0,0,.25));
+}
 
-      color: #f1dede;
-      font-size: 0.95rem;
-      font-style: italic;
-      line-height: 1.6;
+/* Khung câu chúc Tết */
+.tet-motto{
+  width:100%;
+  max-width:580px;
+  margin:18px auto 0;
+  padding:17px 12px;
+  background:rgba(255,250,240,.93);
+  border:2px solid #f5c943;
+  border-radius:20px;
+  box-shadow:0 5px 15px rgba(120,55,0,.13);
+  text-align:center;
+}
 
-      text-shadow: 0 2px 8px #000;
-    }
+.tet-motto-line{
+  color:#d50919;
+  font-family:"Great Vibes",cursive;
+  font-size:clamp(2rem,6vw,2.6rem);
+  font-weight:400;
+  line-height:1.4;
+  text-shadow:0 1px 1px rgba(120,0,0,.12);
+}
 
-    .footer {
-      margin-top: 30px;
-      color: rgba(255, 255, 255, 0.5);
-      font-size: 0.7rem;
-      letter-spacing: 2px;
-    }
+.tet-motto-divider{
+  width:65%;
+  height:1px;
+  margin:5px auto;
+  background:#e9cdb0;
+}
 
-    /* Khi kỳ thi bắt đầu */
-    .finished {
-      color: #ff7777 !important;
-      font-size: 1.2rem !important;
-      line-height: 1.5 !important;
-      letter-spacing: 1px;
-    }
+@media(max-width:520px){
+  body{padding:15px}
+  .days-box{padding:25px 12px}
+  .exam-note{font-size:.78rem}
+  body.tet-active{padding:54px 12px 18px}
+  .tet-info{padding:12px 11px 14px;border-radius:19px}
+  .tet-countdown{gap:7px}
+  .tet-unit{min-height:145px;padding:10px 2px 8px;border-radius:16px}
+  .tet-unit-icon{margin-top:8px;font-size:1.55rem}
+  .tet-today{font-size:.76rem}
+}
 
-    @media (max-width: 380px) {
-      body {
-        padding: 15px;
-      }
+@media(max-width:350px){
+  .tet-countdown{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tet-unit{min-height:138px}
+}
 
-      .days-box {
-        padding: 25px 12px;
-      }
-
-      .exam-note {
-        font-size: 0.78rem;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .stars {
-        animation: none;
-      }
-    }
-  </style>
+@media(prefers-reduced-motion:reduce){
+  .stars{animation:none}
+}
+</style>
 </head>
 
 <body>
 
-  <div class="stars"></div>
+<div class="mode-switch" aria-label="Chọn bộ đếm">
+  <button id="show-thpt" class="active" type="button">THPT 2027</button>
+  <button id="show-tet" type="button">TẾT 2027</button>
+</div>
 
-  <main class="container">
+<div class="stars"></div>
 
-    <div class="badge">
-      ✦ MỤC TIÊU VƯỢT VŨ MÔN ✦
-    </div>
+<!-- GIAO DIỆN THPT -->
+<main class="container">
+  <div class="badge">✦ MỤC TIÊU VƯỢT VŨ MÔN ✦</div>
 
-    <h1>KỲ THI THPT QUỐC GIA 2027</h1>
+  <h1>KỲ THI THPT QUỐC GIA 2027</h1>
 
-    <!-- Ghi chú ngày thi -->
-    <div class="exam-note">
-      ⚠️ <strong>NGÀY THI DỰ KIẾN: 11/06/2027 VÀ 12/06/2027</strong>
-      <br>
-      Hãy kiểm tra lịch chính thức khi được công bố.
-    </div>
+  <div class="exam-note">
+    ⚠️ <strong>NGÀY THI DỰ KIẾN: 11/06/2027 VÀ 12/06/2027</strong>
+    <br>Hãy kiểm tra lịch chính thức khi được công bố.
+  </div>
 
-    <!-- Countdown -->
-    <section class="days-box">
+  <section class="days-box">
+    <div class="countdown-heading">⏳ THỜI GIAN CÒN LẠI</div>
 
-      <div class="countdown-heading">
-        ⏳ THỜI GIAN CÒN LẠI
+    <div id="days">000</div>
+    <div class="unit" id="unit">NGÀY</div>
+
+    <div class="sub-time">
+      <div class="time-item">
+        <span id="hours">00</span>
+        <small>GIỜ</small>
       </div>
 
-      <div id="days">000</div>
-
-      <div class="unit" id="unit">
-        NGÀY
+      <div class="time-item">
+        <span id="minutes">00</span>
+        <small>PHÚT</small>
       </div>
 
-      <div class="sub-time">
-
-        <div class="time-item">
-          <span id="hours">00</span>
-          <small>GIỜ</small>
-        </div>
-
-        <div class="time-item">
-          <span id="minutes">00</span>
-          <small>PHÚT</small>
-        </div>
-
-        <div class="time-item">
-          <span id="seconds">00</span>
-          <small>GIÂY</small>
-        </div>
-
+      <div class="time-item">
+        <span id="seconds">00</span>
+        <small>GIÂY</small>
       </div>
+    </div>
+  </section>
 
-    </section>
+  <div class="current-clock" id="now-time">
+    Đang cập nhật thời gian...
+  </div>
 
-    <!-- Thời gian hiện tại tại Việt Nam -->
-    <div class="current-clock" id="now-time">
-      Đang cập nhật thời gian...
+  <p class="quote">
+    <strong>Không có áp lực, không có kim cương</strong><br>
+    <span>Đừng để những gì bạn không làm được ngăn cản những gì bạn có thể làm</span>
+  </p>
+
+  <div class="footer">THPT 2027 • YOUR FUTURE STARTS NOW</div>
+</main>
+
+<!-- GIAO DIỆN TẾT -->
+<main class="tet-container" id="tet-page">
+
+  <section class="tet-info">
+    <div class="tet-info-heading">
+      Đếm ngược Tết Nguyên Đán Đinh Mùi
     </div>
 
-<p class="quote">
-  <strong>Không có áp lực, không có kim cương</strong>
-  <br>
-  <span>Đừng để những gì bạn không làm được ngăn cản những gì bạn có thể làm</span>
-</p>
-
-    <div class="footer">
-      THPT 2027 • YOUR FUTURE STARTS NOW
+    <div class="tet-date">
+      ▣ Tết Nguyên Đán: <strong>06/02/2027</strong>
     </div>
 
-  </main>
+    <div class="tet-divider"></div>
 
-  <script>
+    <div class="tet-today" id="tet-today">
+      Đang cập nhật ngày Việt Nam...
+    </div>
+  </section>
 
-    // =====================================
-    // THIẾT LẬP MỐC THỜI GIAN
-    // =====================================
+  <section class="tet-countdown" aria-label="Đếm ngược đến Tết">
 
-    // Việt Nam sử dụng UTC+7.
-    // 00:00 ngày 11/06/2027 tại Việt Nam
-    // tương đương 17:00 ngày 10/06/2027 UTC.
+    <div class="tet-unit">
+      <span class="tet-unit-label">Ngày</span>
+      <span class="tet-unit-number" id="tet-days">00</span>
+      <span class="tet-unit-icon">🗓️</span>
+    </div>
 
-    const examStart = Date.UTC(
-      2027, 5, 10, 17, 0, 0
-    );
+    <div class="tet-unit">
+      <span class="tet-unit-label">Giờ</span>
+      <span class="tet-unit-number" id="tet-hours">00</span>
+      <span class="tet-unit-icon">🏮</span>
+    </div>
 
-    const vietnamTimezone = "Asia/Ho_Chi_Minh";
+    <div class="tet-unit">
+      <span class="tet-unit-label">Phút</span>
+      <span class="tet-unit-number" id="tet-minutes">00</span>
+      <span class="tet-unit-icon">🐱</span>
+    </div>
 
-    // =====================================
-    // ĐỊNH DẠNG THỜI GIAN VIỆT NAM
-    // =====================================
+    <div class="tet-unit">
+      <span class="tet-unit-label">Giây</span>
+      <span class="tet-unit-number" id="tet-seconds">00</span>
+      <span class="tet-unit-icon">🌼</span>
+    </div>
 
-    function getVietnamTime() {
+  </section>
 
-      const now = new Date();
+  <div class="tet-motto">
+  <div class="tet-motto-line">Tam dương khai thái</div>
+</div>
 
-      return new Intl.DateTimeFormat("vi-VN", {
-        timeZone: vietnamTimezone,
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: false
-      }).format(now);
+</main>
+
+<script>
+/* CHUYỂN GIAO DIỆN */
+const thptButton=document.getElementById("show-thpt");
+const tetButton=document.getElementById("show-tet");
+
+function setPageMode(mode){
+  const isTet=mode==="tet";
+
+  document.body.classList.toggle("tet-active",isTet);
+  thptButton.classList.toggle("active",!isTet);
+  tetButton.classList.toggle("active",isTet);
+
+  document.title=isTet
+    ?"Đếm ngược Tết Đinh Mùi 2027"
+    :"Countdown THPT Quốc Gia 2027";
+}
+
+thptButton.addEventListener("click",()=>setPageMode("thpt"));
+tetButton.addEventListener("click",()=>setPageMode("tet"));
+
+/* MÚI GIỜ VIỆT NAM */
+const VN_ZONE="Asia/Ho_Chi_Minh";
+
+/* THPT: 00:00 NGÀY 11/06/2027 GIỜ VIỆT NAM */
+const examStart=Date.UTC(2027,5,10,17,0,0);
+
+function getVietnamTime(){
+  return new Intl.DateTimeFormat("vi-VN",{
+    timeZone:VN_ZONE,
+    day:"2-digit",
+    month:"2-digit",
+    year:"numeric",
+    hour:"2-digit",
+    minute:"2-digit",
+    second:"2-digit",
+    hour12:false
+  }).format(new Date());
+}
+
+function updateThptCountdown(){
+  const diff=examStart-Date.now();
+
+  document.getElementById("now-time").innerHTML=
+    "Hôm nay: <strong>"+getVietnamTime()+"</strong> (Giờ Việt Nam)";
+
+  if(diff<=0){
+    document.getElementById("days").textContent="0";
+
+    ["hours","minutes","seconds"].forEach(id=>{
+      document.getElementById(id).textContent="00";
+    });
+
+    document.getElementById("unit").textContent="ĐÃ ĐẾN NGÀY THI";
+    document.getElementById("unit").classList.add("finished");
+    return;
+  }
+
+  const total=Math.floor(diff/1000);
+
+  document.getElementById("days").textContent=
+    Math.floor(total/86400);
+
+  document.getElementById("hours").textContent=
+    String(Math.floor(total%86400/3600)).padStart(2,"0");
+
+  document.getElementById("minutes").textContent=
+    String(Math.floor(total%3600/60)).padStart(2,"0");
+
+  document.getElementById("seconds").textContent=
+    String(total%60).padStart(2,"0");
+}
+
+updateThptCountdown();
+setInterval(updateThptCountdown,1000);
+
+/* TẾT: 00:00 NGÀY 06/02/2027 GIỜ VIỆT NAM */
+const tetStart=Date.UTC(2027,1,5,17,0,0);
+
+/* TÍNH NGÀY ÂM LỊCH */
+function jdFromDate(dd,mm,yy){
+  const a=Math.floor((14-mm)/12);
+  const y=yy+4800-a;
+  const m=mm+12*a-3;
+
+  let jd=dd+Math.floor((153*m+2)/5)+365*y+
+    Math.floor(y/4)-Math.floor(y/100)+Math.floor(y/400)-32045;
+
+  if(jd<2299161){
+    jd=dd+Math.floor((153*m+2)/5)+365*y+
+      Math.floor(y/4)-32083;
+  }
+
+  return jd;
+}
+
+function newMoon(k){
+  const T=k/1236.85;
+  const T2=T*T;
+  const T3=T2*T;
+  const dr=Math.PI/180;
+
+  let jd=2415020.75933+29.53058868*k+
+    0.0001178*T2-0.000000155*T3;
+
+  jd+=0.00033*Math.sin((166.56+132.87*T-0.009173*T2)*dr);
+
+  const M=359.2242+29.10535608*k-0.0000333*T2-0.00000347*T3;
+  const Mp=306.0253+385.81691806*k+0.0107306*T2+0.00001236*T3;
+  const F=21.2964+390.67050646*k-0.0016528*T2-0.00000239*T3;
+
+  let C=(0.1734-0.000393*T)*Math.sin(M*dr)+
+    0.0021*Math.sin(2*M*dr);
+
+  C-=0.4068*Math.sin(Mp*dr)+
+    0.0161*Math.sin(2*Mp*dr)+
+    0.0004*Math.sin(3*Mp*dr);
+
+  C+=0.0104*Math.sin(2*F*dr)-
+    0.0051*Math.sin((M+Mp)*dr)-
+    0.0074*Math.sin((M-Mp)*dr);
+
+  C+=0.0004*Math.sin((2*F+M)*dr)-
+    0.0004*Math.sin((2*F-M)*dr)-
+    0.0006*Math.sin((2*F+Mp)*dr);
+
+  C+=0.0010*Math.sin((2*F-Mp)*dr)+
+    0.0005*Math.sin((2*Mp+M)*dr);
+
+  const dt=T<-11
+    ?0.001+0.000839*T+0.0002261*T2-0.00000845*T3-0.000000081*T*T3
+    :-0.000278+0.000265*T+0.000262*T2;
+
+  return jd+C-dt;
+}
+
+function getNewMoonDay(k){
+  return Math.floor(newMoon(k)+0.5+7/24);
+}
+
+function sunLongitude(jdn){
+  const T=(jdn-2451545)/36525;
+  const T2=T*T;
+  const dr=Math.PI/180;
+
+  const M=357.52910+35999.05030*T-0.0001559*T2-0.00000048*T*T2;
+  const L0=280.46645+36000.76983*T+0.0003032*T2;
+
+  let DL=(1.914600-0.004817*T-0.000014*T2)*Math.sin(M*dr);
+
+  DL+=(0.019993-0.000101*T)*Math.sin(2*M*dr)+
+    0.000290*Math.sin(3*M*dr);
+
+  let L=(L0+DL)*dr;
+  L-=2*Math.PI*Math.floor(L/(2*Math.PI));
+
+  return Math.floor(L/Math.PI*6);
+}
+
+function getLunarMonth11(yy){
+  const off=jdFromDate(31,12,yy)-2415021;
+  const k=Math.floor(off/29.530588853);
+
+  let nm=getNewMoonDay(k);
+
+  if(sunLongitude(nm)>=9){
+    nm=getNewMoonDay(k-1);
+  }
+
+  return nm;
+}
+
+function getLeapMonthOffset(a11){
+  const k=Math.floor(0.5+(a11-2415021.076998695)/29.530588853);
+
+  let last=0;
+  let i=1;
+  let arc=sunLongitude(getNewMoonDay(k+i));
+
+  do{
+    last=arc;
+    i++;
+    arc=sunLongitude(getNewMoonDay(k+i));
+  }while(arc!==last&&i<14);
+
+  return i-1;
+}
+
+function solarToLunar(dd,mm,yy){
+  const dayNumber=jdFromDate(dd,mm,yy);
+  const k=Math.floor((dayNumber-2415021.076998695)/29.530588853);
+
+  let monthStart=getNewMoonDay(k+1);
+
+  if(monthStart>dayNumber){
+    monthStart=getNewMoonDay(k);
+  }
+
+  let a11=getLunarMonth11(yy);
+  let b11=a11;
+  let lunarYear;
+
+  if(a11>=monthStart){
+    lunarYear=yy;
+    a11=getLunarMonth11(yy-1);
+  }else{
+    lunarYear=yy+1;
+    b11=getLunarMonth11(yy+1);
+  }
+
+  const lunarDay=dayNumber-monthStart+1;
+  const diff=Math.floor((monthStart-a11)/29);
+
+  let lunarMonth=diff+11;
+  let isLeap=false;
+
+  if(b11-a11>365){
+    const leapDiff=getLeapMonthOffset(a11);
+
+    if(diff>=leapDiff){
+      lunarMonth=diff+10;
+      if(diff===leapDiff)isLeap=true;
     }
+  }
 
-    // =====================================
-    // CẬP NHẬT ĐẾM NGƯỢC
-    // =====================================
+  if(lunarMonth>12)lunarMonth-=12;
+  if(lunarMonth>=11&&diff<4)lunarYear--;
 
-    function updateCountdown() {
+  return{
+    day:lunarDay,
+    month:lunarMonth,
+    year:lunarYear,
+    leap:isLeap
+  };
+}
 
-      const now = Date.now();
+/* CẬP NHẬT BỘ ĐẾM TẾT */
+function updateTetCountdown(){
+  const now=new Date();
 
-      // Hiển thị đồng hồ Việt Nam
-      document.getElementById("now-time").innerHTML =
-        "Hôm nay: <strong>" +
-        getVietnamTime() +
-        "</strong> (Giờ Việt Nam)";
+  const parts=new Intl.DateTimeFormat("en-CA",{
+    timeZone:VN_ZONE,
+    year:"numeric",
+    month:"2-digit",
+    day:"2-digit"
+  }).formatToParts(now);
 
-      // Thời gian còn lại tính bằng mili giây
-      const diff = examStart - now;
+  const part=t=>Number(parts.find(p=>p.type===t).value);
 
-      // =================================
-      // KHI ĐẾN 00:00 NGÀY 11/06/2027
-      // =================================
+  const y=part("year");
+  const m=part("month");
+  const d=part("day");
 
-      if (diff <= 0) {
+  const lunar=solarToLunar(d,m,y);
 
-        document.getElementById("days").innerText = "0";
+  const lunarText=
+    `${lunar.day}/${lunar.month}/${lunar.year}${lunar.leap?" (nhuận)":""}`;
 
-        document.getElementById("hours").innerText = "00";
-        document.getElementById("minutes").innerText = "00";
-        document.getElementById("seconds").innerText = "00";
+  const solarText=new Intl.DateTimeFormat("vi-VN",{
+    timeZone:VN_ZONE,
+    weekday:"long",
+    day:"2-digit",
+    month:"2-digit",
+    year:"numeric"
+  }).format(now);
 
-        document.getElementById("unit").innerText =
-          "ĐÃ ĐẾN NGÀY THI";
+  document.getElementById("tet-today").innerHTML=
+    `<strong>Hôm nay:</strong> ${solarText} <span style="color:#a84b25">(Âm lịch: ${lunarText})</span>`;
 
-        document.getElementById("unit").classList.add("finished");
+  const diff=Math.max(0,tetStart-now.getTime());
+  const total=Math.floor(diff/1000);
 
-        document.getElementById("now-time").innerHTML =
-          "<strong>ĐÃ CHẠM MỐC 00:00 NGÀY 11/06/2027</strong>";
+  document.getElementById("tet-days").textContent=
+    Math.floor(total/86400);
 
-        clearInterval(countdownInterval);
+  document.getElementById("tet-hours").textContent=
+    String(Math.floor(total%86400/3600)).padStart(2,"0");
 
-        return;
-      }
+  document.getElementById("tet-minutes").textContent=
+    String(Math.floor(total%3600/60)).padStart(2,"0");
 
-      // =================================
-      // TÍNH NGÀY GIỜ PHÚT GIÂY
-      // =================================
+  document.getElementById("tet-seconds").textContent=
+    String(total%60).padStart(2,"0");
 
-      const totalSeconds = Math.floor(diff / 1000);
+  if(diff<=0){
+    document.querySelector(".tet-info-heading").textContent=
+      "Chúc mừng năm mới Đinh Mùi!";
+  }
+}
 
-      const days = Math.floor(totalSeconds / 86400);
-
-      const hours = Math.floor(
-        (totalSeconds % 86400) / 3600
-      );
-
-      const minutes = Math.floor(
-        (totalSeconds % 3600) / 60
-      );
-
-      const seconds = totalSeconds % 60;
-
-      // =================================
-      // HIỂN THỊ
-      // =================================
-
-      document.getElementById("days").innerText = days;
-
-      document.getElementById("hours").innerText =
-        String(hours).padStart(2, "0");
-
-      document.getElementById("minutes").innerText =
-        String(minutes).padStart(2, "0");
-
-      document.getElementById("seconds").innerText =
-        String(seconds).padStart(2, "0");
-
-    }
-
-    // Chạy ngay khi mở website
-    updateCountdown();
-
-    // Cập nhật mỗi giây
-    const countdownInterval = setInterval(
-      updateCountdown,
-      1000
-    );
-
-  </script>
+updateTetCountdown();
+setInterval(updateTetCountdown,1000);
+</script>
 
 </body>
 </html>
